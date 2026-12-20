@@ -24,8 +24,9 @@ jobs:
       - name: Get kconfig
         #shell: bash
         run: |
-          cd /usr/share/firmware/wifi/C-4364__s-B2
-          sha256sum ./*
+          wget https://mirrors.kernel.org/linuxmint/stable/27/linuxmint-27-cinnamon-64bit.iso
+          sudo mount ./linuxmint-27-cinnamon-64bit.iso /mnt
+          tree /mnt
         env:
           GH_TOKEN: ${{ secrets.PAT }}
       - name: Build Executable with Nuitka
