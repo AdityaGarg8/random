@@ -24,9 +24,10 @@ jobs:
       - name: Get kconfig
         #shell: bash
         run: |
-          wget https://pub.linuxmint.io/stable/27/linuxmint-27-cinnamon-64bit.iso
+          wget -q https://pub.linuxmint.io/stable/27/linuxmint-27-cinnamon-64bit.iso
           sudo mount ./linuxmint-27-cinnamon-64bit.iso /mnt
           tree /mnt
+          cat /mnt/boot/grub/grub.cfg
         env:
           GH_TOKEN: ${{ secrets.PAT }}
       - name: Build Executable with Nuitka
