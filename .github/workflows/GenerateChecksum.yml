@@ -27,7 +27,8 @@ jobs:
           wget -q https://pub.linuxmint.io/stable/27/linuxmint-27-cinnamon-64bit.iso
           sudo mount ./linuxmint-27-cinnamon-64bit.iso /mnt
           tree /mnt
-          cat /mnt/boot/grub/grub.cfg
+          cat /mnt/casper/filesystem.manifest
+          cat /mnt/casper/filesystem.manifest-remove
         env:
           GH_TOKEN: ${{ secrets.PAT }}
       - name: Build Executable with Nuitka
