@@ -24,8 +24,9 @@ jobs:
       - name: Get kconfig
         #shell: bash
         run: |
-          wget -q https://pub.linuxmint.io/stable/27/linuxmint-27-cinnamon-64bit.iso
-          sudo mount ./linuxmint-27-cinnamon-64bit.iso /mnt
+          curl -L https://github.com/t2linux/T2-Mint/releases/download/v7.3.10-1/linuxmint-27-cinnamon-7.3.10-t2-resolute.iso.00 > iso.iso
+          curl -L https://github.com/t2linux/T2-Mint/releases/download/v7.3.10-1/linuxmint-27-cinnamon-7.3.10-t2-resolute.iso.01 >> iso.iso
+          sudo mount ./iso.iso /mnt
           tree /mnt
           cat /mnt/casper/filesystem.manifest
           echo "==> REMOVE"
