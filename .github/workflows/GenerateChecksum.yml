@@ -28,6 +28,7 @@ jobs:
           sudo mount ./linuxmint-27-cinnamon-64bit.iso /mnt
           tree /mnt
           cat /mnt/casper/filesystem.manifest
+          echo "==> REMOVE"
           cat /mnt/casper/filesystem.manifest-remove
         env:
           GH_TOKEN: ${{ secrets.PAT }}
